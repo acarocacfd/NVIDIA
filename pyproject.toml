@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "racklab-physicsai"
+version = "0.3.0"
+description = "CFD geometry-aware 3D surrogate and rendering experiments for data center thermal design"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+official = ["vtk>=9.3,<10", "huggingface-hub>=0.28,<2"]
+train = ["torch>=2.3", "matplotlib>=3.7"]
+render = ["pyvista>=0.46,<0.50", "vtk>=9.3,<10", "matplotlib>=3.7"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+racklab = "racklab.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["racklab*"]
